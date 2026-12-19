@@ -52,6 +52,7 @@ docs(
             "bundle": "//examples:docs",
             "mount_at": "examples",
         },
+        {"bundle": "//score/crc_checker:docs", "mount_at": "components/crc_checker"}
     ],
     external_needs = [
         "@score_process_description//:needs_json",
@@ -59,4 +60,10 @@ docs(
     project = "Module Template Project",
     project_url = "https://eclipse-score.github.io/module_template/",
     source_dir = "docs",
+)
+load("@hedron_compile_commands//:refresh_compile_commands.bzl", "refresh_compile_commands")
+
+refresh_compile_commands(
+    name = "refresh_compile_commands",
+    targets = {"//score/...": ""},
 )
